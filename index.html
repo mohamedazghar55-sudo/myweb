@@ -81,7 +81,7 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 16px; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
+      padding: 10px 15px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
       cursor: pointer; border: 1px solid transparent; transition: 0.15s ease;
     }
     .btn-primary { background: var(--teal); color: #042f2e; }
@@ -105,6 +105,7 @@
     .profile-meta { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .profile-meta strong { font-size: 0.95rem; display: block; }
     .profile-meta span { font-size: 0.76rem; color: var(--muted); }
+    .profile-role { display: block; font-size: 0.78rem; color: var(--teal); font-weight: 600; margin-top: 2px; }
     .verified-chip {
       font-size: 0.7rem; font-weight: 700; color: #4ade80;
       background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.28);
@@ -117,7 +118,7 @@
     .stat-value { font-size: 1.2rem; font-weight: 800; }
     .stat-label { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
 
-    /* Projects */
+    /* Projects (Public Dashboard - Clean, no edit/delete) */
     .section { padding: 16px 0 34px; }
     .section-head { margin-bottom: 16px; }
     .section-title { font-size: 1.35rem; font-weight: 700; }
@@ -150,15 +151,12 @@
     .project-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
     .project-desc { font-size: 0.87rem; color: var(--muted); }
 
-    .card-actions { display: flex; gap: 8px; align-items: center; }
     .card-link {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center;
+      display: inline-flex; align-items: center; justify-content: center; width: 100%;
       padding: 10px 14px; border-radius: 10px;
       background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(20, 184, 166, 0.28);
       color: var(--teal); font-size: 0.86rem; font-weight: 600;
     }
-    .edit-btn, .del-btn { display: none; padding: 10px 12px; border-radius: 10px; font-size: 0.8rem; }
-    body.admin-mode .edit-btn, body.admin-mode .del-btn { display: inline-flex; }
 
     /* Contact & Footer */
     .contact-card {
@@ -171,24 +169,34 @@
     footer { border-top: 1px solid var(--border); padding: 20px 0 30px; text-align: center; font-size: 0.8rem; color: var(--muted); }
     .secret-trigger { cursor: pointer; user-select: none; }
 
-    /* Modal */
+    /* Admin Dashboard Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.8);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 90;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 500px; background: var(--surface);
+      width: 100%; max-width: 720px; background: var(--surface);
       border: 1px solid var(--border); border-radius: 18px; padding: 20px; max-height: 92vh; overflow-y: auto;
     }
-    .modal h3 { font-size: 1.15rem; margin-bottom: 12px; }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .modal h3 { font-size: 1.18rem; }
+    .admin-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+    .admin-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0b1120; border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    }
+    .admin-row strong { display: block; font-size: 0.95rem; }
+    .admin-row small { color: var(--muted); font-size: 0.78rem; }
+    .admin-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
     .field input, .field textarea {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: #0b1120; color: var(--text); font-size: 0.88rem;
     }
-    .divider { border-top: 1px solid var(--border); margin: 14px 0; }
+    .divider { border-top: 1px solid var(--border); margin: 16px 0; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     .toast {
@@ -242,6 +250,7 @@
           <div class="profile-meta">
             <div>
               <strong>Mohamed Azghar</strong>
+              <span class="profile-role">Product Creator &amp; Solo Founder</span>
               <span>@mohamedazghar592</span>
             </div>
             <span class="verified-chip">Live Sync</span>
@@ -293,37 +302,70 @@
     </div>
   </footer>
 
-  <!-- Secret Admin Modal -->
+  <!-- Secret Admin Dashboard Modal -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
+      <!-- Step 1: PIN -->
       <div id="pinStep">
-        <h3>Secret Admin Unlock</h3>
+        <div class="modal-top">
+          <h3>Admin Unlock</h3>
+          <button class="btn btn-secondary" onclick="closeAdmin()">Close</button>
+        </div>
         <div class="field">
-          <label for="pinInput">Enter PIN</label>
+          <label for="pinInput">Enter Secret PIN</label>
           <input type="password" id="pinInput" placeholder="••••" />
         </div>
         <div class="modal-actions">
-          <button class="btn btn-primary" onclick="unlockAdmin()">Unlock</button>
-          <button class="btn btn-secondary" onclick="closeAdmin()">Cancel</button>
+          <button class="btn btn-primary" onclick="unlockAdmin()">Open Admin Dashboard</button>
         </div>
       </div>
 
-      <div id="editorStep" style="display:none;">
-        <h3>Add New Live Project</h3>
+      <!-- Step 2: Admin Dashboard (Edit/Delete projects + Add Project button) -->
+      <div id="dashboardStep" style="display:none;">
+        <div class="modal-top">
+          <h3>Admin Dashboard</h3>
+          <div class="admin-row-actions">
+            <button class="btn btn-primary" onclick="openProjectForm()">+ Add Project</button>
+            <button class="btn btn-danger" onclick="closeAdmin()">Lock &amp; Exit</button>
+          </div>
+        </div>
+
+        <div class="admin-list" id="adminProjectsList"></div>
+
+        <div class="divider"></div>
+        <h3>Profile Photo</h3>
+        <div class="field">
+          <label for="profileFile">Upload Downloaded Profile Photo</label>
+          <input type="file" id="profileFile" accept="image/*" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" onclick="saveProfilePhoto()">Save Profile Photo</button>
+          <button class="btn btn-secondary" onclick="syncDefaultImages()">Sync Default Images</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Add / Edit Project Application Form -->
+      <div id="formStep" style="display:none;">
+        <div class="modal-top">
+          <h3 id="formTitle">Add New Project</h3>
+          <button class="btn btn-secondary" onclick="backToDashboard()">← Back to Admin Dashboard</button>
+        </div>
+
+        <input type="hidden" id="editDocId" />
         <div class="field">
           <label for="projName">Project Name</label>
-          <input type="text" id="projName" placeholder="e.g. Language Learning Hub" />
+          <input type="text" id="projName" placeholder="e.g. Live Interpreter" />
         </div>
         <div class="field">
           <label for="projCategory">Category</label>
-          <input type="text" id="projCategory" placeholder="e.g. EdTech" />
+          <input type="text" id="projCategory" placeholder="e.g. AI Voice & Travel" />
         </div>
         <div class="field">
           <label for="projUrl">Vercel Live URL</label>
           <input type="url" id="projUrl" placeholder="https://your-app.vercel.app" />
         </div>
         <div class="field">
-          <label for="projFile">Upload Downloaded Project Image</label>
+          <label for="projFile">Upload Project Image (optional)</label>
           <input type="file" id="projFile" accept="image/*" />
         </div>
         <div class="field">
@@ -331,20 +373,8 @@
           <textarea id="projDesc" rows="2" placeholder="1-2 line summary"></textarea>
         </div>
         <div class="modal-actions">
-          <button class="btn btn-primary" id="saveProjBtn" onclick="saveProject()">Publish to Firestore</button>
-          <button class="btn btn-secondary" onclick="syncDefaultImages()">Sync Default Images</button>
-          <button class="btn btn-secondary" onclick="closeAdmin()">Close</button>
-        </div>
-
-        <div class="divider"></div>
-        <h3>Update Profile Photo</h3>
-        <div class="field">
-          <label for="profileFile">Upload Downloaded Profile Photo</label>
-          <input type="file" id="profileFile" accept="image/*" />
-        </div>
-        <div class="modal-actions">
-          <button class="btn btn-secondary" onclick="saveProfilePhoto()">Save Profile Photo</button>
-          <button class="btn btn-danger" onclick="lockAdminMode()">Exit Admin Mode</button>
+          <button class="btn btn-primary" id="saveProjBtn" onclick="saveProject()">Save to Firestore</button>
+          <button class="btn btn-secondary" onclick="backToDashboard()">Cancel</button>
         </div>
       </div>
     </div>
@@ -381,10 +411,8 @@
       { id: "lifebridge", order: 5, title: "LifeBridge", category: "Community & Services", url: "https://lifebridge-t9rm.vercel.app/", image: "./lifebridge.jpeg", description: "Streamlined web interface connecting users with practical everyday services and support." }
     ];
 
-    const editPicker = document.createElement("input");
-    editPicker.type = "file";
-    editPicker.accept = "image/*";
-    let editingProjectId = null;
+    let projectsCache = [];
+    let isAdminUnlocked = false;
 
     function compressImage(file, maxWidth = 880, quality = 0.72) {
       return new Promise((resolve, reject) => {
@@ -419,11 +447,12 @@
           }
           return;
         }
-        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderProjects(list);
+        projectsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderPublicProjects(projectsCache);
+        if (isAdminUnlocked) renderAdminList();
       }, () => {
-        renderProjects(DEFAULT_PROJECTS);
-        showToast("Showing local defaults—Firestore rules check karein");
+        projectsCache = DEFAULT_PROJECTS;
+        renderPublicProjects(DEFAULT_PROJECTS);
       });
 
       try {
@@ -434,7 +463,8 @@
       } catch (e) {}
     }
 
-    function renderProjects(list) {
+    // Public dashboard: ONLY Open Live Demo (no Edit/Delete)
+    function renderPublicProjects(list) {
       const grid = document.getElementById("projectsGrid");
       document.getElementById("projectCount").textContent = list.length + "+";
 
@@ -458,54 +488,34 @@
                 <h3 class="project-title">${escapeHtml(p.title)}</h3>
                 <p class="project-desc">${escapeHtml(p.description || "")}</p>
               </div>
-              <div class="card-actions">
-                <a href="${escapeAttr(p.url)}" target="_blank" rel="noopener" class="card-link">Open Live Demo ↗</a>
-                <button type="button" class="btn btn-secondary edit-btn" onclick="openEditProject('${escapeJs(p.id)}')">Edit Img</button>
-                <button type="button" class="btn btn-danger del-btn" onclick="deleteProject('${escapeJs(p.id)}')">Delete</button>
-              </div>
+              <a href="${escapeAttr(p.url)}" target="_blank" rel="noopener" class="card-link">Open Live Demo ↗</a>
             </div>
           </article>
         `;
       }).join("");
     }
 
+    // Admin Dashboard list: Edit + Delete per project
+    function renderAdminList() {
+      const wrap = document.getElementById("adminProjectsList");
+      wrap.innerHTML = projectsCache.map((p) => `
+        <div class="admin-row">
+          <div>
+            <strong>${escapeHtml(p.title)}</strong>
+            <small>${escapeHtml(p.category || "Web App")} • ${escapeHtml(p.url || "")}</small>
+          </div>
+          <div class="admin-row-actions">
+            <button class="btn btn-secondary" onclick="openEditProject('${escapeJs(p.id)}')">Edit</button>
+            <button class="btn btn-danger" onclick="deleteProject('${escapeJs(p.id)}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
     window.fallbackThumb = (idx, title, category) => {
       const el = document.getElementById("thumb-" + idx);
       if (el) {
         el.innerHTML = `<div class="thumb-placeholder"><span>${escapeHtml(title)}</span><small>${escapeHtml(category)}</small></div>`;
-      }
-    };
-
-    window.openEditProject = (id) => {
-      editingProjectId = id;
-      editPicker.value = "";
-      editPicker.click();
-    };
-
-    editPicker.addEventListener("change", async () => {
-      const file = editPicker.files[0];
-      if (!file || !editingProjectId) return;
-      try {
-        const image = await compressImage(file, 880, 0.72);
-        await setDoc(doc(db, "projects", editingProjectId), { image }, { merge: true });
-        showToast("Project image updated live!");
-      } catch (e) {
-        showToast("Image update failed");
-      } finally {
-        editingProjectId = null;
-      }
-    });
-
-    window.syncDefaultImages = async () => {
-      try {
-        for (const p of DEFAULT_PROJECTS) {
-          await setDoc(doc(db, "projects", p.id), { image: p.image }, { merge: true });
-        }
-        await setDoc(doc(db, "site_meta", "profile"), { photo: "./profile.jpeg" }, { merge: true });
-        document.getElementById("profileImg").src = "./profile.jpeg";
-        showToast("Default image paths synced to Firestore!");
-      } catch (e) {
-        showToast("Sync failed—Firestore rules check karein");
       }
     };
 
@@ -525,32 +535,73 @@
     });
 
     window.openAdmin = () => {
-      document.getElementById("pinStep").style.display = "block";
-      document.getElementById("editorStep").style.display = "none";
-      document.getElementById("pinInput").value = "";
       document.getElementById("adminModal").classList.add("open");
+      if (isAdminUnlocked) {
+        showStep("dashboardStep");
+        renderAdminList();
+      } else {
+        document.getElementById("pinInput").value = "";
+        showStep("pinStep");
+      }
     };
 
-    window.closeAdmin = () => document.getElementById("adminModal").classList.remove("open");
+    window.closeAdmin = () => {
+      isAdminUnlocked = false;
+      document.getElementById("adminModal").classList.remove("open");
+    };
 
     window.unlockAdmin = () => {
       if (document.getElementById("pinInput").value === ADMIN_PIN) {
-        document.body.classList.add("admin-mode");
-        document.getElementById("pinStep").style.display = "none";
-        document.getElementById("editorStep").style.display = "block";
-        showToast("Admin unlocked");
+        isAdminUnlocked = true;
+        renderAdminList();
+        showStep("dashboardStep");
+        showToast("Admin Dashboard unlocked");
       } else {
         showToast("Wrong PIN");
       }
     };
 
-    window.lockAdminMode = () => {
-      document.body.classList.remove("admin-mode");
-      closeAdmin();
-      showToast("Admin locked");
+    window.openProjectForm = () => {
+      if (!isAdminUnlocked) return;
+      document.getElementById("formTitle").textContent = "Add New Project";
+      document.getElementById("editDocId").value = "";
+      document.getElementById("projName").value = "";
+      document.getElementById("projCategory").value = "";
+      document.getElementById("projUrl").value = "";
+      document.getElementById("projDesc").value = "";
+      document.getElementById("projFile").value = "";
+      showStep("formStep");
     };
 
+    window.openEditProject = (id) => {
+      if (!isAdminUnlocked) return;
+      const p = projectsCache.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("formTitle").textContent = "Edit Project";
+      document.getElementById("editDocId").value = p.id;
+      document.getElementById("projName").value = p.title || "";
+      document.getElementById("projCategory").value = p.category || "";
+      document.getElementById("projUrl").value = p.url || "";
+      document.getElementById("projDesc").value = p.description || "";
+      document.getElementById("projFile").value = "";
+      showStep("formStep");
+    };
+
+    window.backToDashboard = () => {
+      if (!isAdminUnlocked) return;
+      renderAdminList();
+      showStep("dashboardStep");
+    };
+
+    function showStep(id) {
+      ["pinStep", "dashboardStep", "formStep"].forEach((s) => {
+        document.getElementById(s).style.display = s === id ? "block" : "none";
+      });
+    }
+
     window.saveProject = async () => {
+      if (!isAdminUnlocked) return;
+      const existingId = document.getElementById("editDocId").value.trim();
       const title = document.getElementById("projName").value.trim();
       const category = document.getElementById("projCategory").value.trim() || "Web App";
       const url = document.getElementById("projUrl").value.trim();
@@ -561,48 +612,60 @@
 
       const btn = document.getElementById("saveProjBtn");
       btn.disabled = true;
-      btn.textContent = "Uploading...";
+      btn.textContent = "Saving...";
 
       try {
-        const image = file ? await compressImage(file, 880, 0.72) : "";
-        const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4);
-        await setDoc(doc(db, "projects", id), { order: Date.now(), title, category, url, image, description });
-        document.getElementById("projName").value = "";
-        document.getElementById("projCategory").value = "";
-        document.getElementById("projUrl").value = "";
-        document.getElementById("projDesc").value = "";
-        document.getElementById("projFile").value = "";
-        closeAdmin();
-        showToast("Live project published!");
+        const existing = projectsCache.find((x) => x.id === existingId);
+        const image = file ? await compressImage(file, 880, 0.72) : (existing?.image || "");
+        const id = existingId || (title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString().slice(-4));
+        const order = existing?.order || Date.now();
+        await setDoc(doc(db, "projects", id), { order, title, category, url, image, description }, { merge: true });
+        showToast(existingId ? "Project updated live!" : "Project added live!");
+        backToDashboard();
       } catch (e) {
         showToast("Save failed—Firestore rules check karein");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Publish to Firestore";
-      }
-    };
-
-    window.saveProfilePhoto = async () => {
-      const file = document.getElementById("profileFile").files[0];
-      if (!file) return showToast("Pehle photo select karein");
-      try {
-        const photo = await compressImage(file, 700, 0.75);
-        await setDoc(doc(db, "site_meta", "profile"), { photo });
-        document.getElementById("profileImg").src = photo;
-        closeAdmin();
-        showToast("Profile photo updated live!");
-      } catch (e) {
-        showToast("Profile photo upload failed");
+        btn.textContent = "Save to Firestore";
       }
     };
 
     window.deleteProject = async (id) => {
+      if (!isAdminUnlocked) return;
       if (!confirm("Is project ko delete karna hai?")) return;
       try {
         await deleteDoc(doc(db, "projects", id));
         showToast("Project deleted");
       } catch (e) {
         showToast("Delete failed");
+      }
+    };
+
+    window.saveProfilePhoto = async () => {
+      if (!isAdminUnlocked) return;
+      const file = document.getElementById("profileFile").files[0];
+      if (!file) return showToast("Pehle photo select karein");
+      try {
+        const photo = await compressImage(file, 700, 0.75);
+        await setDoc(doc(db, "site_meta", "profile"), { photo }, { merge: true });
+        document.getElementById("profileImg").src = photo;
+        showToast("Profile photo updated live!");
+      } catch (e) {
+        showToast("Profile photo upload failed");
+      }
+    };
+
+    window.syncDefaultImages = async () => {
+      if (!isAdminUnlocked) return;
+      try {
+        for (const p of DEFAULT_PROJECTS) {
+          await setDoc(doc(db, "projects", p.id), { image: p.image }, { merge: true });
+        }
+        await setDoc(doc(db, "site_meta", "profile"), { photo: "./profile.jpeg" }, { merge: true });
+        document.getElementById("profileImg").src = "./profile.jpeg";
+        showToast("Default images synced!");
+      } catch (e) {
+        showToast("Sync failed");
       }
     };
 
